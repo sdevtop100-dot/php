@@ -22,6 +22,6 @@ RUN set -x \
 	&& ./configure --disable-cgi \
 	&& make -j"$(nproc)" \
 	&& make install \
-	&& apt-get purge -y curl \
-	&& apt-get autoremove -y \
+	&& dpkg -r bison libbison-dev \
+	&& apt-get purge -y --auto-remove curl \
 	&& rm -r /usr/src/php
