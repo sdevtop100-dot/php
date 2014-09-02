@@ -55,8 +55,8 @@ RUN set -x \
 	&& make -j"$(nproc)" \
 	&& make install \
 	&& cp php.ini-development /usr/local/lib/php.ini \
-	&& apt-get purge -y curl \
-	&& apt-get autoremove -y \
+	&& dpkg -r bison libbison-dev \
+	&& apt-get purge -y --auto-remove curl \
 	&& rm -r /usr/src/php
 
 ENV PATH $PATH:/usr/local/apache2/bin
